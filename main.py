@@ -1,21 +1,23 @@
 import requests
+from send_email import send_email
 
 
 api_key = "0c39b1849db64c9fb4805df6e3d2f871"
-
-# endpoint
 url = ("https://newsapi.org/v2/everything?q=tesla&"
        "from=2026-07-16&sortBy=publishedAt&"
        "apiKey=0c39b1849db64c9fb4805df6e3d2f871")
 
-# headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)'
-#           ' Chrome/120.0.0.0 Safari/537.36'
-# }
-
+# Make a request
 request = requests.get(url)
-content = request.json()
-print(content["articles"])
 
+# Get a dictionary with data
+content = request.json()
+
+# Construct the email
+email_message = ""
 for article in content["articles"]:
-    print(article["title"])
-    print(article["description"])
+    if article["Title"] is not None:
+        email_message += f"{article['title']}\n{article['description']}"
+
+email_message = email_message.encode("utf-8")
+send_email(email_message)
