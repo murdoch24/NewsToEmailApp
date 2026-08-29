@@ -1,4 +1,8 @@
 import smtplib, ssl
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def send_email(message):
@@ -6,7 +10,7 @@ def send_email(message):
     port = 465
 
     username = "murdoch24@gmail.com"
-    password = "odglbvnbdgxrmsuk"
+    password = os.getenv("GMAIL_PASSWORD")
 
     receiver = "murdoch24@gmail.com"
     context = ssl.create_default_context()

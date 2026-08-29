@@ -1,13 +1,19 @@
 import requests
 from send_email import send_email
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 
 topic = "tesla"
-api_key = "0c39b1849db64c9fb4805df6e3d2f871"
+api_key = os.getenv("NEWS_API_KEY")
+date = "2026-08-28"
 
 # Endpoint
 url = (f"https://newsapi.org/v2/everything?"
        f"q={topic}&"
-       "from=2026-07-16&"
+       f"from={date}&"
        "sortBy=publishedAt&"
        "apiKey=0c39b1849db64c9fb4805df6e3d2f871&"
        "language=en")
